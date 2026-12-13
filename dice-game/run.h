@@ -1,10 +1,12 @@
-/*
-* This is a header file for all of the variables and functions used
-*/
+#ifndef RUN_H
+#define RUN_H
 
-extern int roll_count, sum, capacity;
-extern char command;
+#include <stddef.h>
+
+extern size_t roll_count, capacity;
+extern unsigned long long sum;
 extern int *rolls;
 
-int run();
+int run(void);
 
+#endif

@@ -1,4 +1,6 @@
-/* Header file for displaying dice */
+#ifndef DISP_H
+#define DISP_H
 
-int display_dice();
+int display_dice(int dice_value);
 
+#endif

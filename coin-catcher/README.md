@@ -1,87 +1,48 @@
-# 🪙 Coin Catcher -- Tkinter Edition
+# Coin Catcher
 
-A simple arcade-style game built with Python and Tkinter where the
-player moves a blue circle to catch red coins before time runs out.
+A Python desktop game: move the blue catcher, collect red coins, and score as many points as possible in **20 seconds**.
 
-------------------------------------------------------------------------
+## Run
 
-## 🎮 Gameplay
+Requires Python 3, Tkinter, and a graphical desktop. Tkinter is included with many Python distributions; some Linux installations need their distribution's Tkinter package.
 
--   You control the **blue catcher circle**
--   Catch the **red coins**
--   Each coin increases your score by 1
--   The game lasts **15 seconds**
--   Final score is displayed when time runs out
-
-------------------------------------------------------------------------
-
-## 🕹 Controls
-
-  Key   Action
-  ----- ------------
-  W     Move Up
-  S     Move Down
-  A     Move Left
-  D     Move Right
-
-------------------------------------------------------------------------
-
-## 🚀 How to Run
-
-### Requirements
-
--   Python 3.x
--   Tkinter (comes pre-installed with most Python installations)
-
-To verify Tkinter:
-
-``` bash
-python -m tkinter
+```sh
+python3 -m tkinter  # Optional: check that Tkinter opens a window
+python3 coin_catcher.py
 ```
 
-### Run the Game
+Run these commands from this folder. From the repository root, use `python3 coin-catcher/coin_catcher.py`. On Windows, `python` can be used instead of `python3`.
 
-``` bash
-python coin_catcher.py
-```
+## Controls
 
-------------------------------------------------------------------------
+| Key | Action |
+| --- | --- |
+| W | Move up |
+| A | Move left |
+| S | Move down |
+| D | Move right |
 
-## ⚙️ Configuration
+Click the game window if it does not have keyboard focus. Each coin adds one point and moves to a random position. The catcher stays inside the game area. When time runs out, movement and scoring stop and the final score appears. Close and reopen the program to play again.
 
-You can modify these game settings inside the file:
+## How it works
 
-``` python
-WINDOW_SIZE = 600
-BALL_SIZE = 40
-time_limit = 15
-```
+- A class keeps the score, timer, and interface together.
+- Keyboard events move the catcher in 20-pixel steps.
+- Overlapping bounding boxes trigger coin collection.
+- Scheduled timer updates keep the interface responsive.
 
--   `WINDOW_SIZE` -- Game window dimensions\
--   `BALL_SIZE` -- Size of player and coin\
--   `time_limit` -- Duration of the game (seconds)
+## Settings
 
-------------------------------------------------------------------------
+The constants in [coin_catcher.py](coin_catcher.py) control the game:
 
-## 🧠 How It Works
+| Setting | Current value | Meaning |
+| --- | --- | --- |
+| `WINDOW_SIZE` | 700 | Width and height of the square game area, in pixels |
+| `BALL_SIZE` | 40 | Radius of the catcher and coin |
+| `time_limit` | 20 | Game duration, in seconds |
 
--   Uses Tkinter `Canvas` for rendering
--   Keyboard input via `root.bind("<KeyPress>", self.move)`
--   Collision detection via bounding-box overlap
--   Timer implemented using `root.after()`
+## Current limits
 
-------------------------------------------------------------------------
+There is no restart button, sound, or saved high-score table. Collision detection uses bounding boxes rather than exact circle distance.
 
-## ✨ Possible Improvements
-
--   Add boundary limits
--   Add restart button
--   Add sound effects
--   Add difficulty scaling
--   Add high score tracking
-
-------------------------------------------------------------------------
-
-## 📜 License
-
-This project is open for educational and personal use.
+[Back to project index](../README.md)

@@ -1,0 +1,18 @@
+# Python output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# C build output
+*.o
+*.exe
+/dice-game/play
+/dice-game/prog
+/menu-cart/order
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

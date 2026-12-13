@@ -1,49 +1,48 @@
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "run.h"
 #include "disp.h"
 
-int run(){
-    while (1){
-        switch (command)
-        {
-            case 'r':
-                {
-                    int rand_int = (rand() % 6) + 1;
-                    display_dice(rand_int);
-                    if(roll_count == capacity){
-                        capacity++;
-                        int *temp = realloc(rolls, sizeof(*rolls) * capacity);
-                        rolls = temp;
+int run(void) {
+    char command;
+    while (1) {
+        printf("Press 'r' to roll, 'a' to average and reset, or 'q' to quit:\n");
+        if (scanf(" %c", &command) != 1) return EXIT_SUCCESS;
+        switch (command) {
+            case 'r': {
+                if (roll_count == capacity) {
+                    if (capacity > SIZE_MAX / (2 * sizeof(*rolls))) {
+                        fprintf(stderr, "Roll history is too large.\n");
+                        return EXIT_FAILURE;
                     }
-                    
-                    rolls[roll_count] = rand_int;
-                    roll_count++;
-                    sum += rand_int;
-                    break;
+                    size_t next_capacity = capacity * 2;
+                    int *expanded = realloc(rolls, sizeof(*rolls) * next_capacity);
+                    if (expanded == NULL) {
+                        fprintf(stderr, "Unable to expand roll history.\n");
+                        return EXIT_FAILURE;
+                    }
+                    rolls = expanded;
+                    capacity = next_capacity;
                 }
-                case 'a':
-                {
-                    double average = (double)sum / roll_count;
-                    printf("Average of your last %d rolls: %.2f\n", roll_count, average);
+                int value = (rand() % 6) + 1;
+                rolls[roll_count++] = value;
+                sum += (unsigned int)value;
+                display_dice(value);
+                break;
+            }
+            case 'a':
+                if (roll_count == 0) {
+                    printf("No rolls yet. Roll the die first.\n");
+                } else {
+                    printf("Average of your last %zu rolls: %.2f\n",
+                           roll_count, (double)sum / roll_count);
                     roll_count = 0;
                     sum = 0;
-                    average = 0;
-                    break;
                 }
-            case 'q':
-                {
-                    free(rolls);
-                    return 0;
-                }
-            default:
-                {
-                    printf("Invalid command. Please try again.\n");
-                    break;
-                }
+                break;
+            case 'q': return EXIT_SUCCESS;
+            default: printf("Invalid command. Please try again.\n"); break;
         }
-        printf("Press 'r' to roll the dice, or 'a' to average the rolls, or 'q' to quit: \n");
-        scanf(" %c", &command);
     }
-    return 0;
 }

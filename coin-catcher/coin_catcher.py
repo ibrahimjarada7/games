@@ -7,17 +7,16 @@ WINDOW_SIZE = 700
 BALL_SIZE = 40
 time_limit = 20
 
-score = 0
-
 class CoinCatcherGame:
     def __init__(self, root):
         self.root = root
         self.root.title("Coin Catcher - Tkinter Edition")
 
-        self.canvas = tk.Canvas(root, width=1920, height=1200, bg="light blue")
+        self.canvas = tk.Canvas(root, width=WINDOW_SIZE, height=WINDOW_SIZE, bg="light blue")
         self.canvas.pack()
 
-        self.start_time = time.time()
+        self.start_time = time.monotonic()
+        self.game_over = False
         self.score = 0
 
         # starting positions
@@ -57,21 +56,27 @@ class CoinCatcherGame:
         self.update_game()
 
     def move(self, event):
-        key = event.keysym.lower()
+        if self.game_over:
+            return
+        if time.monotonic() - self.start_time >= time_limit:
+            self.end_game()
+            return
         step = 20
-
-        if key == "w":
-            self.canvas.move(self.catcher, 0, -step)
-        elif key == "s":
-            self.canvas.move(self.catcher, 0, step)
-        elif key == "a":
-            self.canvas.move(self.catcher, -step, 0)
-        elif key == "d":
-            self.canvas.move(self.catcher, step, 0)
+        movement = {"w": (0, -step), "s": (0, step),
+                    "a": (-step, 0), "d": (step, 0)}
+        if event.keysym.lower() not in movement:
+            return
+        dx, dy = movement[event.keysym.lower()]
+        x0, y0, x1, y1 = self.canvas.coords(self.catcher)
+        dx = max(-x0, min(dx, WINDOW_SIZE - x1))
+        dy = max(-y0, min(dy, WINDOW_SIZE - y1))
+        self.canvas.move(self.catcher, dx, dy)
 
         self.check_collision()
 
     def check_collision(self):
+        if self.game_over:
+            return
         catcher_pos = self.canvas.coords(self.catcher)
         coin_pos = self.canvas.coords(self.coin)
 
@@ -97,7 +102,9 @@ class CoinCatcherGame:
             )
 
     def update_game(self):
-        elapsed = int(time.time() - self.start_time)
+        if self.game_over:
+            return
+        elapsed = int(time.monotonic() - self.start_time)
         remaining = max(0, time_limit - elapsed)
 
         self.canvas.itemconfig(self.time_text, text=f"Time: {remaining}")
@@ -108,9 +115,13 @@ class CoinCatcherGame:
             self.end_game()
 
     def end_game(self):
+        if self.game_over:
+            return
+        self.game_over = True
+        self.canvas.itemconfig(self.time_text, text="Time: 0")
         self.canvas.create_text(
-            1920 // 4,
-            1200 // 4,
+            WINDOW_SIZE // 2,
+            WINDOW_SIZE // 2,
             text=f"GAME OVER\nFinal Score: {self.score}",
             font=("Arial", 24),
             fill="black"

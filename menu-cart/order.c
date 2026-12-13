@@ -30,11 +30,18 @@ int main(void){
     printf("\n");
 
     Item *cart = malloc(sizeof(Item) * capacity);
+    if (cart == NULL) {
+        fprintf(stderr, "Unable to allocate cart storage.\n");
+        return EXIT_FAILURE;
+    }
 
     while(1){
         
         printf("Add any items you want into the cart using their symbols on the menu.\nTo check on your cart, type 'o'. To have another look at the menu, type 'm'.\nTo exit out of the cart and checkout, type 'q':\n");
-        scanf(" %c", &user_sym);
+        if (scanf(" %c", &user_sym) != 1) {
+            free(cart);
+            return EXIT_SUCCESS;
+        }
         
         switch (user_sym){
             case 't':
@@ -51,7 +58,11 @@ int main(void){
                     if (cart_count >= capacity) {
                         capacity++;
                         Item *temp = realloc(cart, sizeof(*cart) * capacity);
-                        if (!temp) exit(1);
+                        if (!temp) {
+                            fprintf(stderr, "Unable to expand cart storage.\n");
+                            free(cart);
+                            return EXIT_FAILURE;
+                        }
                         cart = temp;
                     }
 
@@ -78,7 +89,11 @@ int main(void){
                     if (cart_count >= capacity) {
                         capacity++;
                         Item *temp = realloc(cart, sizeof(*cart) * capacity);
-                        if (!temp) exit(1);
+                        if (!temp) {
+                            fprintf(stderr, "Unable to expand cart storage.\n");
+                            free(cart);
+                            return EXIT_FAILURE;
+                        }
                         cart = temp;
                     }
 
@@ -107,7 +122,11 @@ int main(void){
                     if (cart_count >= capacity) {
                         capacity++;
                         Item *temp = realloc(cart, sizeof(*cart) * capacity);
-                        if (!temp) exit(1);
+                        if (!temp) {
+                            fprintf(stderr, "Unable to expand cart storage.\n");
+                            free(cart);
+                            return EXIT_FAILURE;
+                        }
                         cart = temp;
                     }
 
@@ -136,7 +155,11 @@ int main(void){
                     if (cart_count >= capacity) {
                         capacity++;
                         Item *temp = realloc(cart, sizeof(*cart) * capacity);
-                        if (!temp) exit(1);
+                        if (!temp) {
+                            fprintf(stderr, "Unable to expand cart storage.\n");
+                            free(cart);
+                            return EXIT_FAILURE;
+                        }
                         cart = temp;
                     }
 
